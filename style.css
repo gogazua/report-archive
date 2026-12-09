@@ -297,3 +297,41 @@ main { padding: 24px; }
   display: flex; gap: 8px;
   background: var(--bg-soft);
 }
+
+/* Reading-first layout */
+header, .filters, main { padding-inline: max(5vw, calc((100vw - 1200px) / 2)); }
+header h1 { font-size: 23px; letter-spacing: -.05em; }
+.grid { grid-template-columns: repeat(auto-fill,minmax(min(100%,310px),1fr)); gap: 18px; }
+.card .body { padding: 18px; gap: 9px; }
+.card .title { font-size: 18px; letter-spacing: -.035em; line-height: 1.45; }
+.preview { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; color: var(--text-soft); font-size: 14px; line-height: 1.6; }
+.modal { max-width: 760px; }
+.brief { padding: 24px clamp(16px,5vw,40px); line-height: 1.7; word-break: keep-all; overflow-wrap: anywhere; }
+.brief:empty { display: none; }
+.brief h3 { font-size: 16px; margin: 20px 0 5px; }
+.brief ul { margin: 0; padding-left: 1.3em; }
+.brief li { margin: 6px 0; }
+.brief-lead { background: var(--bg-soft); border-left: 3px solid var(--accent); padding: 14px 18px; }
+.brief-lead small { color: var(--text-soft); }
+.brief-lead p { font-size: 18px; font-weight: 600; margin: 5px 0 0; }
+.modal-embed { aspect-ratio: auto; background: transparent; margin: 0 clamp(16px,5vw,40px) 20px; }
+.modal-embed iframe { aspect-ratio: 16/9; height: auto; }
+.play { background: var(--text); color: var(--bg); font-weight: 650; padding: 12px 20px; }
+.play:hover { background: var(--accent); color: white; }
+#full-report { border-top: 1px solid var(--border); }
+#full-report summary { cursor: pointer; padding: 16px clamp(16px,5vw,40px); font-weight: 600; }
+.modal-content { padding-top: 0; overflow-x: auto; }
+.modal-actions { flex-wrap: wrap; }
+.modal-close { padding: 0; flex-shrink: 0; }
+@media(max-width:600px) {
+  header { position: static; gap: 8px; padding-block: 14px; }
+  header h1 { width: 100%; }
+  header .spacer { display:none; }
+  #search { min-width: 0; }
+  main { padding-top: 16px; }
+  .modal-overlay { padding: 0; }
+  .modal { min-height: 100%; border-radius: 0; overflow: clip; }
+  .modal-header { padding: 14px 16px; }
+  .modal-meta { padding: 8px 16px; gap: 4px 10px; }
+  .modal-content { padding-inline: 16px; }
+}
