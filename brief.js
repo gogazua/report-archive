@@ -79,7 +79,7 @@ function renderBrief(report) {
   const b = archiveBrief(report);
   const group = (title, items) => Array.isArray(items) && items.length
     ? '<section><h3>' + title + '</h3><ul>' + items.map(x => '<li>' + escapeHtml(x) + '</li>').join('') + '</ul></section>' : '';
-  return '<div class="brief-lead"><small>' + (b.legacy ? '기존 리포트 발췌' : '시청 전 1분 요약') + ' · 영상 발행 당시 기준</small><p>' + escapeHtml(b.lead) + '</p></div>' +
+  return '<div class="brief-lead"><small>' + (b.legacy ? '기존 리포트 발췌' : '영상의 핵심') + ' · 영상 발행 당시 기준</small><p>' + escapeHtml(b.lead) + '</p></div>' +
     (renderIssues(b) || group('영상 내용 · 이슈별 요약', b.topics)) + group(b.legacy ? '관련 시장 · 원문 발췌' : '시장 연결 · 한국 투자자 관점', b.market) +
-    group('투자 판단 체크포인트', b.checks) + group('영상에서 확인할 질문', b.watch);
+    group('다시 볼 대목', b.watch) + group('투자 체크포인트', b.checks);
 }
