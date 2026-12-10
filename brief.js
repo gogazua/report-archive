@@ -72,8 +72,7 @@ function archiveBrief(report) {
 function renderIssues(b) {
   if (!b.issues?.length) return '';
   const item = i => '<article><h4>' + escapeHtml(i.title) + '</h4><p>' + escapeHtml(i.summary) + '</p></article>';
-  const more = b.issues.length > 3 ? '<details><summary>나머지 이슈 ' + (b.issues.length-3) + '개 보기</summary>' + b.issues.slice(3).map(item).join('') + '</details>' : '';
-  return '<section class="issue-list"><h3>영상 내용 · 이슈별 요약</h3>' + b.issues.slice(0,3).map(item).join('') + more + '</section>';
+  return '<section class="issue-list"><h3>영상 내용 · 이슈별 요약</h3>' + b.issues.map(item).join('') + '</section>';
 }
 
 function renderBrief(report) {
