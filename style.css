@@ -335,3 +335,7 @@ header h1 { font-size: 23px; letter-spacing: -.05em; }
   .modal-meta { padding: 8px 16px; gap: 4px 10px; }
   .modal-content { padding-inline: 16px; }
 }
+.issue-list article { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.issue-list h4 { margin: 0 0 4px; font-size: 16px; }
+.issue-list p { margin: 0; line-height: 1.7; }
+.issue-list summary { color: var(--accent); cursor: pointer; padding-block: 12px; }
